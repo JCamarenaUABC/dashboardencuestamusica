@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>tb_encuesta_musica · dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>encuesta_musica</h1>
+        <span class="table-tag">tb_encuesta_musica</span>
+      </div>
+      <div class="status" id="status">
+        <span class="pulse"></span>
+        <span id="statusText">conectando…</span>
+      </div>
+    </div>
+
+    <p class="eyebrow">resumen</p>
+
+    <div class="stats" id="stats">
+      <div class="card stat-card">
+        <p class="eyebrow">Encuestados</p>
+        <div class="stat-value" id="statTotal">—</div>
+        <div class="stat-sub">registros totales</div>
+      </div>
+      <div class="card stat-card">
+        <p class="eyebrow">Edad promedio</p>
+        <div class="stat-value" id="statAvgAge">—<span class="unit">años</span></div>
+        <div class="stat-sub"><span id="ageRange">—</span></div>
+      </div>
+      <div class="card stat-card">
+        <p class="eyebrow">Edad promedio · M</p>
+        <div class="stat-value" id="statAvgAgeM">—<span class="unit">años</span></div>
+        <div class="stat-sub"><span id="countM" class="accent-text">—</span> hombres</div>
+      </div>
+      <div class="card stat-card">
+        <p class="eyebrow">Edad promedio · F</p>
+        <div class="stat-value" id="statAvgAgeF">—<span class="unit">años</span></div>
+        <div class="stat-sub"><span id="countF" class="accent-text">—</span> mujeres</div>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="card chart-card">
+        <p class="panel-title">Distribución por sexo</p>
+        <p class="panel-desc">proporción de encuestados M / F</p>
+        <div class="chart-canvas-wrap">
+          <canvas id="chartSexo"></canvas>
+        </div>
+        <div class="legend-row" id="legendSexo"></div>
+      </div>
+      <div class="card chart-card">
+        <p class="panel-title">Géneros de música</p>
+        <p class="panel-desc">menciones por género (respuestas múltiples separadas)</p>
+        <div class="chart-canvas-wrap">
+          <canvas id="chartGenero"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <p class="eyebrow">registros</p>
+    <div class="card table-card">
+      <div class="table-head">
+        <p class="panel-title" style="margin:0">Listado de encuestas</p>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Buscar por nombre, cantante, género…" />
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Matrícula</th>
+              <th>Nombre</th>
+              <th>Sexo</th>
+              <th>Edad</th>
+              <th>Grupo</th>
+              <th>Género musical</th>
+              <th>Cantante / banda</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="7" class="state-msg">cargando datos…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>datos servidos vía Supabase REST API (PostgREST) · tabla tb_encuesta_musica</footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
